@@ -47,28 +47,28 @@ INSERT INTO candidato (nro_candidato, apellido, nombre, tipo_documento, nro_docu
 
 -- ---------------- Competencias y factores ----------------
 INSERT INTO competencia (codigo, nombre, descripcion, tipo) VALUES
- ('C01', 'Liderazgo',          'Capacidad de guiar y motivar a un equipo hacia objetivos comunes.', 'ACTITUDINAL'),
- ('C02', 'Trabajo en equipo',  'Capacidad de colaborar con otros y aportar al resultado del grupo.', 'ACTITUDINAL'),
- ('C03', 'Comunicación',       'Capacidad de transmitir ideas con claridad y escuchar a los demás.',  'ACTITUDINAL'),
- ('C04', 'Programación Java',  'Conocimiento técnico de desarrollo en Java.',                         'TECNICA'),
- ('C05', 'Negociación',        'Capacidad de llegar a acuerdos convenientes para las partes.',        'ACTITUDINAL');
+ ('C01', 'LIDERAZGO',          'CAPACIDAD DE GUIAR Y MOTIVAR A UN EQUIPO HACIA OBJETIVOS COMUNES.', 'ACTITUDINAL'),
+ ('C02', 'TRABAJO EN EQUIPO',  'CAPACIDAD DE COLABORAR CON OTROS Y APORTAR AL RESULTADO DEL GRUPO.', 'ACTITUDINAL'),
+ ('C03', 'COMUNICACIÓN',       'CAPACIDAD DE TRANSMITIR IDEAS CON CLARIDAD Y ESCUCHAR A LOS DEMÁS.',  'ACTITUDINAL'),
+ ('C04', 'PROGRAMACIÓN JAVA',  'CONOCIMIENTO TÉCNICO DE DESARROLLO EN JAVA.',                         'TECNICA'),
+ ('C05', 'NEGOCIACIÓN',        'CAPACIDAD DE LLEGAR A ACUERDOS CONVENIENTES PARA LAS PARTES.',        'ACTITUDINAL');
 
 INSERT INTO factor (codigo, codigo_competencia, nombre, descripcion, nro_orden) VALUES
- ('F01', 'C01', 'Toma de decisiones',        'Decide con criterio y en tiempo.',               1),
- ('F02', 'C01', 'Motivación del equipo',     'Genera compromiso en los demás.',                 2),
- ('F03', 'C02', 'Cooperación',               'Ayuda y comparte información con el equipo.',     1),
- ('F04', 'C02', 'Resolución de conflictos',  'Maneja desacuerdos de forma constructiva.',       2),
- ('F05', 'C03', 'Comunicación oral',         'Se expresa con claridad.',                        1),
- ('F06', 'C03', 'Escucha activa',            'Presta atención y comprende a los demás.',        2),
- ('F07', 'C04', 'Orientación a objetos',     'Aplica correctamente los conceptos de POO.',      1),
- ('F08', 'C04', 'Buenas prácticas',          'Escribe código claro, probado y mantenible.',     2),
- ('F09', 'C05', 'Persuasión',                'Convence con argumentos.',                        1);
+ ('F01', 'C01', 'TOMA DE DECISIONES',        'DECIDE CON CRITERIO Y EN TIEMPO.',               1),
+ ('F02', 'C01', 'MOTIVACIÓN DEL EQUIPO',     'GENERA COMPROMISO EN LOS DEMÁS.',                 2),
+ ('F03', 'C02', 'COOPERACIÓN',               'AYUDA Y COMPARTE INFORMACIÓN CON EL EQUIPO.',     1),
+ ('F04', 'C02', 'RESOLUCIÓN DE CONFLICTOS',  'MANEJA DESACUERDOS DE FORMA CONSTRUCTIVA.',       2),
+ ('F05', 'C03', 'COMUNICACIÓN ORAL',         'SE EXPRESA CON CLARIDAD.',                        1),
+ ('F06', 'C03', 'ESCUCHA ACTIVA',            'PRESTA ATENCIÓN Y COMPRENDE A LOS DEMÁS.',        2),
+ ('F07', 'C04', 'ORIENTACIÓN A OBJETOS',     'APLICA CORRECTAMENTE LOS CONCEPTOS DE POO.',      1),
+ ('F08', 'C04', 'BUENAS PRÁCTICAS',          'ESCRIBE CÓDIGO CLARO, PROBADO Y MANTENIBLE.',     2),
+ ('F09', 'C05', 'PERSUASIÓN',                'CONVENCE CON ARGUMENTOS.',                        1);
 
 -- ---------------- Puestos y competencias requeridas ----------------
 INSERT INTO puesto (codigo, nombre, descripcion, empresa) VALUES
- ('PU01', 'Desarrollador Java Senior', 'Desarrollo y mantenimiento de sistemas en Java.',        'TechSur S.A.'),
- ('PU02', 'Líder de Proyecto',         'Coordinación de equipos de desarrollo.',                 'Consultora Litoral'),
- ('PU03', 'Ejecutivo Comercial',       'Venta de servicios de software a clientes corporativos.', 'TechSur S.A.');
+ ('PU01', 'DESARROLLADOR JAVA SENIOR', 'DESARROLLO Y MANTENIMIENTO DE SISTEMAS EN JAVA.',        'TECHSUR S.A.'),
+ ('PU02', 'LÍDER DE PROYECTO',         'COORDINACIÓN DE EQUIPOS DE DESARROLLO.',                 'CONSULTORA LITORAL'),
+ ('PU03', 'EJECUTIVO COMERCIAL',       'VENTA DE SERVICIOS DE SOFTWARE A CLIENTES CORPORATIVOS.', 'TECHSUR S.A.');
 
 INSERT INTO competencia_requerida (codigo_puesto, codigo_competencia, ponderacion_minima) VALUES
  ('PU01', 'C02', 3.0), ('PU01', 'C03', 3.0), ('PU01', 'C04', 4.0),
@@ -77,31 +77,31 @@ INSERT INTO competencia_requerida (codigo_puesto, codigo_competencia, ponderacio
 
 -- ---------------- Preguntas (con códigos fijos para poder referenciarlas) ----------------
 INSERT INTO pregunta (codigo, codigo_factor, nombre, enunciado, descripcion) VALUES
- ('P00001', 'F01', 'Decisión bajo presión',      '¿Toma decisiones rápidas cuando el equipo lo necesita?',            NULL),
- ('P00002', 'F01', 'Análisis de alternativas',   '¿Analiza varias alternativas antes de decidir?',                    NULL),
- ('P00003', 'F01', 'Asumir responsabilidad',     '¿Se hace cargo de las consecuencias de sus decisiones?',            NULL),
- ('P00004', 'F02', 'Reconocimiento',             '¿Reconoce públicamente los logros de su equipo?',                   NULL),
- ('P00005', 'F02', 'Objetivos compartidos',      '¿Explica al equipo para qué sirve cada tarea?',                     NULL),
- ('P00006', 'F02', 'Apoyo ante dificultades',    '¿Acompaña a quien tiene problemas para avanzar?',                   NULL),
- ('P00007', 'F03', 'Compartir información',      '¿Comparte la información que puede servir a otros?',                NULL),
- ('P00008', 'F03', 'Ayuda a compañeros',         '¿Ofrece ayuda cuando un compañero está atrasado?',                  NULL),
- ('P00009', 'F03', 'Metas del grupo',            '¿Prioriza las metas del grupo sobre las propias?',                  NULL),
- ('P00010', 'F04', 'Escuchar posturas',          '¿Escucha todas las posturas antes de opinar en un conflicto?',       NULL),
- ('P00011', 'F04', 'Buscar acuerdos',            '¿Propone soluciones que sirvan a ambas partes?',                    NULL),
- ('P00012', 'F04', 'Control emocional',          '¿Mantiene la calma en discusiones tensas?',                         NULL),
- ('P00013', 'F05', 'Claridad al explicar',       '¿Explica sus ideas de forma clara y ordenada?',                      NULL),
- ('P00014', 'F05', 'Adaptar el lenguaje',        '¿Adapta su forma de hablar según quién lo escucha?',                NULL),
- ('P00015', 'F05', 'Presentaciones',             '¿Se siente cómodo presentando frente a un grupo?',                  NULL),
- ('P00016', 'F06', 'Atención al interlocutor',   '¿Evita interrumpir cuando otro está hablando?',                     NULL),
- ('P00017', 'F06', 'Repreguntar',                '¿Hace preguntas para confirmar que entendió bien?',                 NULL),
- ('P00018', 'F06', 'Considerar opiniones',       '¿Tiene en cuenta las opiniones distintas a la suya?',               NULL),
- ('P00019', 'F07', 'Herencia y polimorfismo',    'Nivel de uso de herencia y polimorfismo en sus diseños',            NULL),
- ('P00020', 'F07', 'Encapsulamiento',            'Nivel de aplicación del encapsulamiento',                           NULL),
- ('P00021', 'F07', 'Interfaces',                 'Nivel de uso de interfaces para desacoplar clases',                 NULL),
- ('P00022', 'F08', 'Tests unitarios',            'Nivel de experiencia escribiendo tests unitarios',                  NULL),
- ('P00023', 'F08', 'Código limpio',              'Nivel de aplicación de nombres claros y métodos cortos',            NULL),
- ('P00024', 'F08', 'Control de versiones',       'Nivel de uso de Git (ramas, merges, pull requests)',                NULL),
- ('P00025', 'F09', 'Argumentación',              '¿Sostiene su postura con datos concretos?',                         NULL);
+ ('P00001', 'F01', 'DECISIÓN BAJO PRESIÓN',      '¿TOMA DECISIONES RÁPIDAS CUANDO EL EQUIPO LO NECESITA?',            NULL),
+ ('P00002', 'F01', 'ANÁLISIS DE ALTERNATIVAS',   '¿ANALIZA VARIAS ALTERNATIVAS ANTES DE DECIDIR?',                    NULL),
+ ('P00003', 'F01', 'ASUMIR RESPONSABILIDAD',     '¿SE HACE CARGO DE LAS CONSECUENCIAS DE SUS DECISIONES?',            NULL),
+ ('P00004', 'F02', 'RECONOCIMIENTO',             '¿RECONOCE PÚBLICAMENTE LOS LOGROS DE SU EQUIPO?',                   NULL),
+ ('P00005', 'F02', 'OBJETIVOS COMPARTIDOS',      '¿EXPLICA AL EQUIPO PARA QUÉ SIRVE CADA TAREA?',                     NULL),
+ ('P00006', 'F02', 'APOYO ANTE DIFICULTADES',    '¿ACOMPAÑA A QUIEN TIENE PROBLEMAS PARA AVANZAR?',                   NULL),
+ ('P00007', 'F03', 'COMPARTIR INFORMACIÓN',      '¿COMPARTE LA INFORMACIÓN QUE PUEDE SERVIR A OTROS?',                NULL),
+ ('P00008', 'F03', 'AYUDA A COMPAÑEROS',         '¿OFRECE AYUDA CUANDO UN COMPAÑERO ESTÁ ATRASADO?',                  NULL),
+ ('P00009', 'F03', 'METAS DEL GRUPO',            '¿PRIORIZA LAS METAS DEL GRUPO SOBRE LAS PROPIAS?',                  NULL),
+ ('P00010', 'F04', 'ESCUCHAR POSTURAS',          '¿ESCUCHA TODAS LAS POSTURAS ANTES DE OPINAR EN UN CONFLICTO?',       NULL),
+ ('P00011', 'F04', 'BUSCAR ACUERDOS',            '¿PROPONE SOLUCIONES QUE SIRVAN A AMBAS PARTES?',                    NULL),
+ ('P00012', 'F04', 'CONTROL EMOCIONAL',          '¿MANTIENE LA CALMA EN DISCUSIONES TENSAS?',                         NULL),
+ ('P00013', 'F05', 'CLARIDAD AL EXPLICAR',       '¿EXPLICA SUS IDEAS DE FORMA CLARA Y ORDENADA?',                      NULL),
+ ('P00014', 'F05', 'ADAPTAR EL LENGUAJE',        '¿ADAPTA SU FORMA DE HABLAR SEGÚN QUIÉN LO ESCUCHA?',                NULL),
+ ('P00015', 'F05', 'PRESENTACIONES',             '¿SE SIENTE CÓMODO PRESENTANDO FRENTE A UN GRUPO?',                  NULL),
+ ('P00016', 'F06', 'ATENCIÓN AL INTERLOCUTOR',   '¿EVITA INTERRUMPIR CUANDO OTRO ESTÁ HABLANDO?',                     NULL),
+ ('P00017', 'F06', 'REPREGUNTAR',                '¿HACE PREGUNTAS PARA CONFIRMAR QUE ENTENDIÓ BIEN?',                 NULL),
+ ('P00018', 'F06', 'CONSIDERAR OPINIONES',       '¿TIENE EN CUENTA LAS OPINIONES DISTINTAS A LA SUYA?',               NULL),
+ ('P00019', 'F07', 'HERENCIA Y POLIMORFISMO',    'NIVEL DE USO DE HERENCIA Y POLIMORFISMO EN SUS DISEÑOS',            NULL),
+ ('P00020', 'F07', 'ENCAPSULAMIENTO',            'NIVEL DE APLICACIÓN DEL ENCAPSULAMIENTO',                           NULL),
+ ('P00021', 'F07', 'INTERFACES',                 'NIVEL DE USO DE INTERFACES PARA DESACOPLAR CLASES',                 NULL),
+ ('P00022', 'F08', 'TESTS UNITARIOS',            'NIVEL DE EXPERIENCIA ESCRIBIENDO TESTS UNITARIOS',                  NULL),
+ ('P00023', 'F08', 'CÓDIGO LIMPIO',              'NIVEL DE APLICACIÓN DE NOMBRES CLAROS Y MÉTODOS CORTOS',            NULL),
+ ('P00024', 'F08', 'CONTROL DE VERSIONES',       'NIVEL DE USO DE GIT (RAMAS, MERGES, PULL REQUESTS)',                NULL),
+ ('P00025', 'F09', 'ARGUMENTACIÓN',              '¿SOSTIENE SU POSTURA CON DATOS CONCRETOS?',                         NULL);
 SELECT setval('seq_pregunta', 25);
 
 -- Opciones: escala de frecuencia para las actitudinales, escala de nivel para las técnicas
@@ -110,24 +110,24 @@ SELECT p.codigo, o.orden, o.descripcion, o.ponderacion
 FROM pregunta p
 JOIN factor f ON f.codigo = p.codigo_factor
 JOIN competencia c ON c.codigo = f.codigo_competencia
-JOIN (VALUES ('ACTITUDINAL', 1, 'Nunca', 0), ('ACTITUDINAL', 2, 'A veces', 2),
-             ('ACTITUDINAL', 3, 'Frecuentemente', 3), ('ACTITUDINAL', 4, 'Siempre', 5),
-             ('TECNICA', 1, 'Ninguno', 0), ('TECNICA', 2, 'Básico', 2),
-             ('TECNICA', 3, 'Intermedio', 3), ('TECNICA', 4, 'Avanzado', 5))
+JOIN (VALUES ('ACTITUDINAL', 1, 'NUNCA', 0), ('ACTITUDINAL', 2, 'A VECES', 2),
+             ('ACTITUDINAL', 3, 'FRECUENTEMENTE', 3), ('ACTITUDINAL', 4, 'SIEMPRE', 5),
+             ('TECNICA', 1, 'NINGUNO', 0), ('TECNICA', 2, 'BÁSICO', 2),
+             ('TECNICA', 3, 'INTERMEDIO', 3), ('TECNICA', 4, 'AVANZADO', 5))
      AS o(tipo, orden, descripcion, ponderacion) ON o.tipo = c.tipo;
 
 -- ---------------- Plantillas de respuesta (CU024, CU029-031) ----------------
 INSERT INTO plantilla_respuesta (nombre, descripcion) VALUES
- ('Frecuencia',            'Con qué frecuencia ocurre una conducta.'),
- ('Nivel de conocimiento', 'Grado de dominio de un tema técnico.'),
- ('Grado de acuerdo',      'Escala de acuerdo de cinco opciones.');
+ ('FRECUENCIA',            'CON QUÉ FRECUENCIA OCURRE UNA CONDUCTA.'),
+ ('NIVEL DE CONOCIMIENTO', 'GRADO DE DOMINIO DE UN TEMA TÉCNICO.'),
+ ('GRADO DE ACUERDO',      'ESCALA DE ACUERDO DE CINCO OPCIONES.');
 INSERT INTO item_plantilla (id_plantilla, orden_visualizacion, descripcion)
 SELECT pr.id_plantilla, i.orden, i.descripcion
 FROM plantilla_respuesta pr
-JOIN (VALUES ('Frecuencia', 1, 'Nunca'), ('Frecuencia', 2, 'A veces'), ('Frecuencia', 3, 'Frecuentemente'), ('Frecuencia', 4, 'Siempre'),
-             ('Nivel de conocimiento', 1, 'Ninguno'), ('Nivel de conocimiento', 2, 'Básico'), ('Nivel de conocimiento', 3, 'Intermedio'), ('Nivel de conocimiento', 4, 'Avanzado'),
-             ('Grado de acuerdo', 1, 'Totalmente en desacuerdo'), ('Grado de acuerdo', 2, 'En desacuerdo'), ('Grado de acuerdo', 3, 'Neutral'),
-             ('Grado de acuerdo', 4, 'De acuerdo'), ('Grado de acuerdo', 5, 'Totalmente de acuerdo'))
+JOIN (VALUES ('FRECUENCIA', 1, 'NUNCA'), ('FRECUENCIA', 2, 'A VECES'), ('FRECUENCIA', 3, 'FRECUENTEMENTE'), ('FRECUENCIA', 4, 'SIEMPRE'),
+             ('NIVEL DE CONOCIMIENTO', 1, 'NINGUNO'), ('NIVEL DE CONOCIMIENTO', 2, 'BÁSICO'), ('NIVEL DE CONOCIMIENTO', 3, 'INTERMEDIO'), ('NIVEL DE CONOCIMIENTO', 4, 'AVANZADO'),
+             ('GRADO DE ACUERDO', 1, 'TOTALMENTE EN DESACUERDO'), ('GRADO DE ACUERDO', 2, 'EN DESACUERDO'), ('GRADO DE ACUERDO', 3, 'NEUTRAL'),
+             ('GRADO DE ACUERDO', 4, 'DE ACUERDO'), ('GRADO DE ACUERDO', 5, 'TOTALMENTE DE ACUERDO'))
      AS i(plantilla, orden, descripcion) ON i.plantilla = pr.nombre;
 
 -- ---------------- Funciones auxiliares (solo para armar estos datos; se borran al final) ----------------
